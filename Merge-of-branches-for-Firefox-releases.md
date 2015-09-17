@@ -12,6 +12,7 @@ git checkout mozilla-release && git reset --hard  # Checkout target branch and r
 git pull upstream mozilla-release                 # Pull latest changes from upstream repository
 git rebase mozilla-beta                           # Rebase the code against the source branch
 git pull upstream mozilla-release                 # Pull again to merge in differences after rebase
+                                                  # Test the changes with the latest Firefox Beta
 (git commit -a)                                   # Only necessary in case of merge conflicts
 git tag FIREFOX_RELEASE_%VERSION%                 # Create merge tag
 git push upstream mozilla-release                 # Push merged commits to the upstream repository
@@ -30,6 +31,7 @@ git checkout mozilla-beta && git reset --hard     # Checkout target branch and r
 git pull upstream mozilla-beta                    # Pull latest changes from upstream repository
 git rebase mozilla-aurora                         # Rebase the code against the source branch
 git pull upstream mozilla-beta                    # Pull again to merge in differences after rebase
+                                                  # Test the changes with the latest Firefox Dev Edition
 (git commit -a)                                   # Only necessary in case of merge conflicts
 git tag FIREFOX_BETA_%VERSION%                    # Create merge tag
 git push upstream mozilla-beta                    # Push merged commits to the upstream repository
@@ -48,6 +50,7 @@ git checkout mozilla-aurora && git reset --hard   # Checkout target branch and r
 git pull upstream mozilla-aurora                  # Pull latest changes from upstream repository
 git rebase master                                 # Rebase the code against the source branch
 git pull upstream mozilla-aurora                  # Pull again to merge in differences after rebase
+                                                  # Test the changes with the latest Firefox Nightly
 (git commit -a)                                   # Only necessary in case of merge conflicts
 git tag FIREFOX_AURORA_%VERSION%                  # Create merge tag
 git push upstream mozilla-aurora                  # Push merged commits to the upstream repository
