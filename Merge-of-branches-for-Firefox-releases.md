@@ -96,4 +96,14 @@ git push --tags upstream
 ## Merge Conflicts
 In case of any merge conflict when doing a rebase, please check if the mentioned bug in the commit message of the questionable changeset has already been fixed (cherry-picked) for the current version of Firefox. If that is the case you can simply `rebase --skip` the patch. 
 
+Example for merging mozilla-aurora into mozilla-beta for Firefox 42:
+> Applying: Bug 1167126 - Fix testCheckAboutPrivateBrowsing for correct window and tab handling. r=jmaher
+Using index info to reconstruct a base tree...
+M	firefox_ui_tests/functional/private_browsing/test_about_private_browsing.py
+Falling back to patching base and 3-way merge...
+Auto-merging firefox_ui_tests/functional/private_browsing/test_about_private_browsing.py
+CONFLICT (content): Merge conflict in firefox_ui_tests/functional/private_browsing/test_about_private_browsing.py
+
+Here the patch already got cherry-picked for Firefox 42, so no merge conflicts have to be fixed but the patch can be marked to be skipped.
+
 But if you actually see a merge conflict during the 2nd pull command, the conflict has to be manually fixed. Best here is to compare the code online in the Github repository to ensure that the resolution of the conflict is correct. Don't forget to commit the changes afterward.
