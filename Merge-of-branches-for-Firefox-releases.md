@@ -3,58 +3,94 @@ Given by the schedule on the [Mozilla Wiki](https://wiki.mozilla.org/RapidReleas
 ## Merge mozilla-beta > mozilla-release
 
 ```bash
-git checkout mozilla-beta && git reset --hard     # Checkout source branch and reset it
-git pull upstream mozilla-beta                    # Pull latest changes from upstream repository
-git tag RELEASE_BASE_`date +%Y%m%d`               # Create merge tag
-git push --tags upstream                          # Push merge tag to source branch
+# Checkout source branch and reset it
+git checkout mozilla-beta && git reset --hard     
+# Pull latest changes from upstream repository
+git pull upstream mozilla-beta                    
+# Create merge tag
+git tag RELEASE_BASE_`date +%Y%m%d`               
+# Push merge tag to source branch
+git push --tags upstream                          
 
-git checkout mozilla-release && git reset --hard  # Checkout target branch and reset it 
-git pull upstream mozilla-release                 # Pull latest changes from upstream repository
-git rebase mozilla-beta                           # Rebase the code against the source branch
-git pull upstream mozilla-release                 # Pull again to merge in differences after rebase
-                                                  # Test the changes with the latest Firefox Beta
-(git commit -a)                                   # Only necessary in case of merge conflicts
-git tag FIREFOX_RELEASE_%VERSION%                 # Create merge tag
-git push upstream mozilla-release                 # Push merged commits to the upstream repository
-git push --tags upstream                          # Push merge tag to target branch
+# Checkout target branch and reset it 
+git checkout mozilla-release && git reset --hard  
+# Pull latest changes from upstream repository
+git pull upstream mozilla-release                 
+# Rebase the code against the source branch
+git rebase mozilla-beta                           
+# Pull again to merge in differences after rebase
+git pull upstream mozilla-release                 
+# !! Test the changes with the latest Firefox Beta !!
+# Only necessary in case of merge conflicts                                                
+(git commit -a)                                   
+# Create merge tag
+git tag FIREFOX_RELEASE_%VERSION%                 
+# Push merged commits to the upstream repository
+git push upstream mozilla-release                 
+# Push merge tag to target branch
+git push --tags upstream                          
 ```
 
 ## Merge mozilla-aurora > mozilla-beta
 
 ```bash
-git checkout mozilla-aurora && git reset --hard   # Checkout source branch and reset it
-git pull upstream mozilla-aurora                  # Pull latest changes from upstream repository
-git tag BETA_BASE_`date +%Y%m%d`                  # Create merge tag
-git push --tags upstream                          # Push merge tag to source branch
+# Checkout source branch and reset it
+git checkout mozilla-aurora && git reset --hard   
+# Pull latest changes from upstream repository
+git pull upstream mozilla-aurora                  
+# Create merge tag
+git tag BETA_BASE_`date +%Y%m%d`                  
+# Push merge tag to source branch
+git push --tags upstream                          
 
-git checkout mozilla-beta && git reset --hard     # Checkout target branch and reset it 
-git pull upstream mozilla-beta                    # Pull latest changes from upstream repository
-git rebase mozilla-aurora                         # Rebase the code against the source branch
-git pull upstream mozilla-beta                    # Pull again to merge in differences after rebase
-                                                  # Test the changes with the latest Firefox Dev Edition
-(git commit -a)                                   # Only necessary in case of merge conflicts
-git tag FIREFOX_BETA_%VERSION%                    # Create merge tag
-git push upstream mozilla-beta                    # Push merged commits to the upstream repository
-git push --tags upstream                          # Push merge tag to target branch
+# Checkout target branch and reset it 
+git checkout mozilla-beta && git reset --hard     
+# Pull latest changes from upstream repository
+git pull upstream mozilla-beta                    
+# Rebase the code against the source branch
+git rebase mozilla-aurora                         
+# Pull again to merge in differences after rebase
+git pull upstream mozilla-beta                    
+# !! Test the changes with the latest Firefox Dev Edition !!
+# Only necessary in case of merge conflicts
+(git commit -a)                                   
+# Create merge tag
+git tag FIREFOX_BETA_%VERSION%                    
+# Push merged commits to the upstream repository
+git push upstream mozilla-beta                    
+# Push merge tag to target branch
+git push --tags upstream                          
 ```
 
 ## Merge master > mozilla-aurora
 
 ```bash
-git checkout master && git reset --hard           # Checkout source branch and reset it
-git pull upstream master                          # Pull latest changes from upstream repository
-git tag AURORA_BASE_`date +%Y%m%d`                # Create merge tag
-git push --tags upstream                          # Push merge tag to source branch
+# Checkout source branch and reset it
+git checkout master && git reset --hard           
+# Pull latest changes from upstream repository
+git pull upstream master                          
+# Create merge tag
+git tag AURORA_BASE_`date +%Y%m%d`                
+# Push merge tag to source branch
+git push --tags upstream                          
 
-git checkout mozilla-aurora && git reset --hard   # Checkout target branch and reset it 
-git pull upstream mozilla-aurora                  # Pull latest changes from upstream repository
-git rebase master                                 # Rebase the code against the source branch
-git pull upstream mozilla-aurora                  # Pull again to merge in differences after rebase
-                                                  # Test the changes with the latest Firefox Nightly
-(git commit -a)                                   # Only necessary in case of merge conflicts
-git tag FIREFOX_AURORA_%VERSION%                  # Create merge tag
-git push upstream mozilla-aurora                  # Push merged commits to the upstream repository
-git push --tags upstream                          # Push merge tag to target branch
+# Checkout target branch and reset it 
+git checkout mozilla-aurora && git reset --hard   
+# Pull latest changes from upstream repository
+git pull upstream mozilla-aurora                  
+# Rebase the code against the source branch
+git rebase master                                 
+# Pull again to merge in differences after rebase
+git pull upstream mozilla-aurora                  
+# Test the changes with the latest Firefox Nightly
+# Only necessary in case of merge conflicts
+(git commit -a)                                   
+# Create merge tag
+git tag FIREFOX_AURORA_%VERSION%                  
+# Push merged commits to the upstream repository
+git push upstream mozilla-aurora                  
+# Push merge tag to target branch
+git push --tags upstream                         
 ```
 
 ## Merge Conflicts
