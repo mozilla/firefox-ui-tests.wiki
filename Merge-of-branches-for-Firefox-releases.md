@@ -4,102 +4,102 @@ Given by the schedule on the [Mozilla Wiki](https://wiki.mozilla.org/RapidReleas
 
 ```bash
 # Checkout source branch and reset it
-git checkout mozilla-beta && git reset --hard     
+git checkout mozilla-beta && git reset --hard
 # Pull latest changes from upstream repository
-git pull upstream mozilla-beta                    
+git pull upstream mozilla-beta
 # Create merge tag
-git tag RELEASE_BASE_`date +%Y%m%d`               
+git tag RELEASE_BASE_`date +%Y%m%d`
 # Push merge tag to source branch
-git push --tags upstream                          
+git push --tags upstream
 
-# Checkout target branch and reset it 
-git checkout mozilla-release && git reset --hard  
+# Checkout target branch and reset it
+git checkout mozilla-release && git reset --hard
 # Pull latest changes from upstream repository
-git pull upstream mozilla-release                 
+git pull upstream mozilla-release
 # Rebase the code against the source branch
-git rebase mozilla-beta                           
+git rebase mozilla-beta
 # Pull again to merge in differences after rebase
-git pull upstream mozilla-release                 
+git pull upstream mozilla-release
 # !! Test the changes with the latest Firefox Beta !!
-# Only necessary in case of merge conflicts                                                
-(git commit -a)                                   
+# Only necessary in case of merge conflicts
+(git commit -a)
 # Create merge tag
-git tag FIREFOX_RELEASE_%VERSION%                 
+git tag FIREFOX_RELEASE_%VERSION%
 # Push merged commits to the upstream repository
-git push upstream mozilla-release                 
+git push upstream mozilla-release
 # Push merge tag to target branch
-git push --tags upstream                          
+git push --tags upstream
 ```
 
 ## Merge mozilla-aurora > mozilla-beta
 
 ```bash
 # Checkout source branch and reset it
-git checkout mozilla-aurora && git reset --hard   
+git checkout mozilla-aurora && git reset --hard
 # Pull latest changes from upstream repository
-git pull upstream mozilla-aurora                  
+git pull upstream mozilla-aurora
 # Create merge tag
-git tag BETA_BASE_`date +%Y%m%d`                  
+git tag BETA_BASE_`date +%Y%m%d`
 # Push merge tag to source branch
-git push --tags upstream                          
+git push --tags upstream
 
-# Checkout target branch and reset it 
-git checkout mozilla-beta && git reset --hard     
+# Checkout target branch and reset it
+git checkout mozilla-beta && git reset --hard
 # Pull latest changes from upstream repository
-git pull upstream mozilla-beta                    
+git pull upstream mozilla-beta
 # Rebase the code against the source branch
-git rebase mozilla-aurora                         
+git rebase mozilla-aurora
 # Pull again to merge in differences after rebase
-git pull upstream mozilla-beta                    
+git pull upstream mozilla-beta
 # !! Test the changes with the latest Firefox Dev Edition !!
 # Only necessary in case of merge conflicts
-(git commit -a)                                   
+(git commit -a)
 # Create merge tag
-git tag FIREFOX_BETA_%VERSION%                    
+git tag FIREFOX_BETA_%VERSION%
 # Push merged commits to the upstream repository
-git push upstream mozilla-beta                    
+git push upstream mozilla-beta
 # Push merge tag to target branch
-git push --tags upstream                          
+git push --tags upstream
 ```
 
-## Merge master > mozilla-aurora
+## Merge mozilla-central > mozilla-aurora
 
 ```bash
 # Checkout source branch and reset it
-git checkout master && git reset --hard           
+git checkout mozilla-central && git reset --hard
 # Pull latest changes from upstream repository
-git pull upstream master                          
+git pull upstream mozilla-central
 # Create merge tag
-git tag AURORA_BASE_`date +%Y%m%d`                
+git tag AURORA_BASE_`date +%Y%m%d`
 # Push merge tag to source branch
-git push --tags upstream                          
+git push --tags upstream
 
-# Checkout target branch and reset it 
-git checkout mozilla-aurora && git reset --hard   
+# Checkout target branch and reset it
+git checkout mozilla-aurora && git reset --hard
 # Pull latest changes from upstream repository
-git pull upstream mozilla-aurora                  
+git pull upstream mozilla-aurora
 # Rebase the code against the source branch
-git rebase master                                 
+git rebase mozilla-central
 # Pull again to merge in differences after rebase
-git pull upstream mozilla-aurora                  
+git pull upstream mozilla-aurora
 # Test the changes with the latest Firefox Nightly
 # Only necessary in case of merge conflicts
-(git commit -a)                                   
+(git commit -a)
 # Create merge tag
-git tag FIREFOX_AURORA_%VERSION%                  
+git tag FIREFOX_AURORA_%VERSION%
 # Push merged commits to the upstream repository
-git push upstream mozilla-aurora                  
+git push upstream mozilla-aurora
 # Push merge tag to target branch
-git push --tags upstream                         
+git push --tags upstream
 ```
 
 ## Merge Conflicts
-In case of any merge conflict when doing a rebase, please check if the mentioned bug in the commit message of the questionable changeset has already been fixed (cherry-picked) for the current version of Firefox. If that is the case you can simply `rebase --skip` the patch. 
+In case of any merge conflict when doing a rebase, please check if the mentioned bug in the commit message of the questionable changeset has already been fixed (cherry-picked) for the current version of Firefox. If that is the case you can simply `rebase --skip` the patch.
 
 Example for merging mozilla-aurora into mozilla-beta for Firefox 42:
 > Applying: Bug 1167126 - Fix testCheckAboutPrivateBrowsing for correct window and tab handling. r=jmaher
 Using index info to reconstruct a base tree...
-M	firefox_ui_tests/functional/private_browsing/test_about_private_browsing.py
+M   firefox_ui_tests/functional/private_browsing/test_about_private_browsing.py
 Falling back to patching base and 3-way merge...
 Auto-merging firefox_ui_tests/functional/private_browsing/test_about_private_browsing.py
 CONFLICT (content): Merge conflict in firefox_ui_tests/functional/private_browsing/test_about_private_browsing.py
